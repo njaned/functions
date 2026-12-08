@@ -1,3 +1,6 @@
+from datetime import datetime
+
+
 def validate_task_title(title):
     if not isinstance(title, str) or len(title.strip()) == 0:
         print("Invalid title! Title cannot be empty.")
@@ -17,22 +20,9 @@ def validate_due_date(due_date):
         print("Invalid due date! Use YYYY-MM-DD format.")
         return False
 
-    parts = due_date.strip().split("-")
-    if len(parts) != 3:
-        print("Invalid due date! Use YYYY-MM-DD format.")
+    try:
+        datetime.strptime(due_date.strip(), "%Y-%m-%d")
+        return True
+    except ValueError:
+        print("Invalid due date! Please enter a valid calendar date (YYYY-MM-DD).")
         return False
-
-    year, month, day = parts
-    if len(year) != 4 or len(month) != 2 or len(day) != 2:
-        print("Invalid due date! Use YYYY-MM-DD format.")
-        return False
-
-    if not (year.isdigit() and month.isdigit() and day.isdigit()):
-        print("Invalid due date! Use numbers for YYYY-MM-DD.")
-        return False
-
-    if not (1 <= int(month) <= 12 and 1 <= int(day) <= 31):
-        print("Invalid due date! Month or day out of range.")
-        return False
-
-    return True
